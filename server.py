@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, request
 import sqlite3
-from datetime import date   # FIXED: you were missing this import
+from datetime import date   
 
 app = Flask(__name__)
 
@@ -118,7 +118,7 @@ def delete_user(user_id):
     }), 200
 
 
-# FIXED: Flask does NOT have @app.update — replaced with PUT
+
 @app.put("/api/users/<int:user_id>")
 def update_user(user_id):
     data = request.get_json()
@@ -150,7 +150,7 @@ def create_expense():
     title = data.get("title")
     description = data.get("description")
     amount = data.get("amount")
-    date_str = date.today().isoformat()   # FIXED: convert to string
+    date_str = date.today().isoformat()  
     category = data.get("category")
     user_id = data.get("user_id")
 
@@ -174,3 +174,4 @@ def create_expense():
 if __name__ == "__main__":
     init_db()
     app.run(debug=True)
+
